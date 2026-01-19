@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merze Perfume | Dark Luxury Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;700&family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --gold: #C5A021;
+            --gold-light: #E5C767;
+            --dark-bg: #050505;
+        }
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background-color: var(--dark-bg);
+            color: #eeeeee;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .cinzel { font-family: 'Cinzel', serif; }
+        .bg-mesh {
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(197, 160, 33, 0.1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(197, 160, 33, 0.05) 0, transparent 50%);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .reveal { animation: fadeInUp 1s ease-out forwards; }
+        .gold-gradient {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-button {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            transition: all 0.3s ease;
+        }
+        .gold-button:hover {
+            box-shadow: 0 0 20px rgba(197, 160, 33, 0.4);
+            transform: translateY(-2px);
+        }
+        .glass-card {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(197, 160, 33, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+        [lang="en"] { direction: ltr; font-family: 'Playfair Display', serif; }
+        
+        #loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: #050505;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-mesh">
+
+    <!-- Loading Screen -->
+    <div id="loading-overlay">
+        <div class="animate-pulse text-center">
+            <h2 class="cinzel text-2xl gold-gradient tracking-[0.3em]">MERZE</h2>
+            <div class="w-12 h-1 w-full bg-gold mt-2 mx-auto"></div>
+        </div>
+    </div>
+
+    <div id="app">
+        <!-- HEADER / NAV -->
+        <nav class="fixed w-full z-50 top-0 bg-black/80 backdrop-blur-md border-b border-white/5 px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="#home" class="text-2xl cinzel font-bold tracking-[0.2em] text-white">
+                    MERZE <span class="gold-gradient">PERFUME</span>
+                </a>
+            </div>
+            
+            <div class="hidden lg:flex gap-10 items-center font-light tracking-widest text-sm uppercase">
+                <a href="#home" data-i18n="nav-home" class="hover:text-[#C5A021] transition-all">سەرەتا</a>
+                <a href="#shop" data-i18n="nav-shop" class="hover:text-[#C5A021] transition-all">بۆنەکان</a>
+                <a href="#about" data-i18n="nav-about" class="hover:text-[#C5A021] transition-all">دەربارە</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <select onchange="changeLanguage(this.value)" class="bg-transparent border border-white/20 text-white rounded-full px-3 py-1 text-xs outline-none focus:border-[#C5A021]">
+                    <option value="ku" class="bg-black">کوردی</option>
+                    <option value="ar" class="bg-black">عربي</option>
+                    <option value="en" class="bg-black">English</option>
+                </select>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <div>
+            <!-- HERO -->
+            <section id="home" class="h-screen flex items-center justify-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-black">
+                    <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover opacity-30 scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-black/60"></div>
+                </div>
+                <div class="relative z-10 text-center px-4 reveal">
+                    <span class="text-[#C5A021] tracking-[0.5em] text-sm mb-4 block uppercase" data-i18n="since">لە ساڵی ٢٠٢٣ەوە</span>
+                    <h1 class="text-6xl md:text-8xl cinzel font-bold mb-8 leading-tight">
+                        <span data-i18n="hero-main">هەناسەیەک لە</span> <br><span class="gold-gradient italic" data-i18n="hero-gold">لوکس و جوانی</span>
+                    </h1>
+                    <p class="text-white/60 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light" data-i18n="hero-sub">پسپۆڕین لە دروستکردنی هاوشێوەی بۆنە جیهانییەکان بە باشترین جۆری زەیتی فەڕەنسی.</p>
+                    <div class="flex flex-col md:flex-row gap-4 justify-center">
+                        <a href="#shop" class="gold-button text-black px-12 py-4 rounded-full font-bold uppercase tracking-widest text-sm" data-i18n="shop-now">بینینی بۆنەکان</a>
+                        <a href="tel:07701931916" class="border border-white/20 hover:border-[#C5A021] text-white px-12 py-4 rounded-full font-bold uppercase tracking-widest text-sm transition-all" data-i18n="call">پەیوەندی بکە</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABOUT SECTION -->
+            <section id="about" class="py-32 px-6">
+                <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+                    <div class="relative">
+                        <div class="absolute -top-10 -right-10 w-64 h-64 bg-[#C5A021]/10 rounded-full blur-3xl"></div>
+                        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80" class="rounded-2xl border border-white/10 relative z-10 shadow-2xl">
+                    </div>
+                    <div>
+                        <h2 class="text-4xl cinzel mb-8" data-i18n="about-title">کارامەیی و لێهاتوویی لە <span class="gold-gradient">MERZE</span></h2>
+                        <p class="text-white/70 text-lg leading-relaxed mb-8 font-light" data-i18n="about-p">
+                            ئێمە لە ساڵی ٢٠٢٣ەوە دەستمان پێکردووە بە ئامانجی گەیاندنی بۆنی کوالیتی بەرز بە هەمووان. کارمان تەنها فرۆشتن نییە، بەڵکو دروستکردنی هەمان ئەزموونی بۆنە گرانبەهاکانە بە بەکارهێنانی باشترین زەیتی بۆنەکان.
+                        </p>
+                        <div class="space-y-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full border border-[#C5A021] flex items-center justify-center">
+                                    <i data-lucide="check" class="text-[#C5A021] w-5 h-5"></i>
+                                </div>
+                                <p class="text-white/80" data-i18n="feat1">مانەوەی بۆن بۆ ماوەیەکی زۆر</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full border border-[#C5A021] flex items-center justify-center">
+                                    <i data-lucide="droplet" class="text-[#C5A021] w-5 h-5"></i>
+                                </div>
+                                <p class="text-white/80" data-i18n="feat2">بەکارهێنانی زەیتی خاوێن و بێ تێکەڵە</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SHOP SECTION -->
+            <section id="shop" class="py-32 px-6 bg-black/40">
+                <div class="max-w-7xl mx-auto">
+                    <div class="text-center mb-16">
+                        <span class="text-[#C5A021] uppercase tracking-[0.3em] text-xs mb-2 block" data-i18n="discover">کۆلێکشنی نوێ</span>
+                        <h2 class="text-5xl cinzel" data-i18n="shop-title">بۆنە هەڵبژێردراوەکان</h2>
+                    </div>
+
+                    <!-- Products Grid -->
+                    <div id="products-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                        <!-- Data will be injected here from Firebase -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="py-20 px-6 border-t border-white/5 text-center">
+                <h2 class="text-3xl cinzel gold-gradient mb-8">MERZE PERFUME</h2>
+                <p class="text-white/30 text-xs tracking-widest uppercase">© 2023-2026 Merze Perfume. Crafted for Elegance.</p>
+            </footer>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Your Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyDfocxb-9Xz_U_dRow6f6dWyxXYM8QkVhI",
+            authDomain: "merze-2b8ba.firebaseapp.com",
+            projectId: "merze-2b8ba",
+            storageBucket: "merze-2b8ba.firebasestorage.app",
+            messagingSenderId: "529365448269",
+            appId: "1:529365448269:web:8b441183b055850effce04",
+            measurementId: "G-2DPNKGTD9C"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = 'merze-production-v1';
+
+        // Translations
+        const i18n = {
+            ku: {
+                "nav-home": "سەرەتا", "nav-shop": "بۆنەکان", "nav-about": "دەربارە",
+                "since": "لە ساڵی ٢٠٢٣ەوە", "hero-main": "هەناسەیەک لە", "hero-gold": "لوکس و جوانی",
+                "hero-sub": "پسپۆڕین لە دروستکردنی هاوشێوەی بۆنە جیهانییەکان بە باشترین جۆری زەیتی فەڕەنسی.",
+                "shop-now": "بینینی بۆنەکان", "call": "پەیوەندی بکە", "about-title": "کارامەیی و لێهاتوویی لە MERZE",
+                "feat1": "مانەوەی بۆن بۆ ماوەیەکی زۆر", "feat2": "بەکارهێنانی زەیتی خاوێن و بێ تێکەڵە",
+                "discover": "کۆلێکشنی نوێ", "shop-title": "بۆنە هەڵبژێردراوەکان", "order": "داواکردن"
+            },
+            ar: {
+                "nav-home": "الرئيسية", "nav-shop": "العطور", "nav-about": "من نحن",
+                "since": "منذ عام ٢٠٢٣", "hero-main": "نسمة من", "hero-gold": "الفخامة والجمال",
+                "hero-sub": "متخصصون في صنع العطور المماثلة للماركات العالمية بأفضل أنواع الزيوت الفرنسية.",
+                "shop-now": "تصفح العطور", "call": "اتصل بنا", "about-title": "الحرفة والتميز في MERZE",
+                "feat1": "ثبات العطر لفترة طويلة", "feat2": "استخدام زيوت نقية وبدون إضافات",
+                "discover": "تشكيلة جديدة", "shop-title": "عطور مختارة", "order": "طلب الآن"
+            },
+            en: {
+                "nav-home": "Home", "nav-shop": "Shop", "nav-about": "About",
+                "since": "SINCE 2023", "hero-main": "A Breath of", "hero-gold": "Luxury & Beauty",
+                "hero-sub": "Experts in crafting world-class inspired fragrances using the finest French perfume oils.",
+                "shop-now": "Explore Collection", "call": "Call Us", "about-title": "Craftsmanship at MERZE",
+                "feat1": "Long-lasting Fragrances", "feat2": "Pure Oils, No Additives",
+                "discover": "New Arrivals", "shop-title": "Selected Scents", "order": "ORDER"
+            }
+        };
+
+        // Language Logic
+        window.changeLanguage = (lang) => {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'en' ? 'ltr' : 'rtl');
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) el.innerText = i18n[lang][key];
+            });
+            // Update button texts in product list
+            document.querySelectorAll('.order-btn-text').forEach(el => {
+                el.innerText = i18n[lang]["order"];
+            });
+        };
+
+        // Fetch Data from Firestore
+        const init = async () => {
+            await signInAnonymously(auth);
+            const perfumesRef = collection(db, 'artifacts', appId, 'public', 'data', 'perfumes');
+            
+            onSnapshot(perfumesRef, (snapshot) => {
+                const list = document.getElementById('products-list');
+                const perfumes = snapshot.docs.map(doc => doc.data());
+                
+                // Sort by date (newest first)
+                perfumes.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+                list.innerHTML = perfumes.map(p => `
+                    <div class="glass-card rounded-2xl overflow-hidden group reveal">
+                        <div class="aspect-[3/4] overflow-hidden relative">
+                            <img src="${p.imageUrl}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+                            <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-md px-3 py-1 rounded-full border border-white/10 text-[10px] tracking-widest uppercase">
+                                ${p.size || '100ML'}
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl cinzel mb-2">${p.name}</h3>
+                            <div class="flex justify-between items-center">
+                                <span class="text-lg font-bold gold-gradient">$${p.price}</span>
+                                <a href="https://wa.me/9647701931916?text=سڵاو، دەمەوێت ئەم بۆنە داوا بکەم: ${p.name}" 
+                                   target="_blank" 
+                                   class="text-xs uppercase tracking-widest text-[#C5A021] flex items-center gap-1 group/btn">
+                                    <span class="order-btn-text">${i18n[document.documentElement.lang || 'ku']["order"]}</span>
+                                    <i data-lucide="arrow-up-right" class="w-3 h-3 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                lucide.createIcons();
+                document.getElementById('loading-overlay').style.opacity = '0';
+                setTimeout(() => document.getElementById('loading-overlay').remove(), 500);
+            });
+        };
+
+        init();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
